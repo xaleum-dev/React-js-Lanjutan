@@ -8,10 +8,8 @@ use Illuminate\Http\Request;
 class GenreController extends Controller
 {
     public function index(){
-        $data = new Genre(); // membuat object
-        $genres = $data->getGenres(); //mengakses method getbooks
-
-        return view('genres', ['genres' => $genres]); //mengirim data buku  ke view
+        $genres = Genre::all();
+        return view ('genres', ['genres' => $genres]);
     }
 }
 
