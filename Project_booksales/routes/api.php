@@ -21,19 +21,20 @@ Route::post('/login', [AuthController::class, 'login']);
 
 Route::apiResource('authors', AuthorController::class);
 Route::apiResource('genres', GenreController::class);
+Route::apiResource('/books', BookController::class)->only(['store', 'update', 'destroy']);
 
 // Cuman user yang sudah login bisa create, update dan destroy
 Route::middleware(['auth:api'])->group(function () {
-    Route::apiResource('/books', BookController::class)->only(['store', 'update', 'destroy']);
+
 });
 
 // Cuman admin yang bisa akses tambah dan hapus data
 Route::middleware(['auth:api'])->group(function () {
     Route::middleware(['role:admin'])->group(function () {
-        Route::apiResource('/books', BookController::class)->only(['store', 'update', 'destroy']);
+
     });
 });
-
+Route::apiResource('/books', BookController::class)->only(['store', 'update', 'destroy']);
 Route::post('logout', [AuthController::class, 'logout'])->middleware('auth:api');
 
 Route::apiResource('/transactions', TransactionController::class);
@@ -44,11 +45,11 @@ Route::middleware(['auth:api'])->group(function () {
 
 Route::middleware(['auth:api'])->group(function () {
     Route::middleware(['role:admin'])->group(function () {
-        Route::apiResource('/books', BookController::class)->only(['store', 'update', 'destroy']);
+
         Route::apiResource('/transactions', TransactionController::class)->only(['update', 'destroy']);
     });
 });
-
+  Route::apiResource('/books', BookController::class)->only(['store', 'update', 'destroy']);
 
 // =============================================================
 // ✅ Tambahan baru sesuai instruksi (Author & Genre)
@@ -62,11 +63,11 @@ Route::get('/genres/{genre}', [GenreController::class, 'show']);
 
 // --- Hanya admin yang boleh create, update, dan destroy ---
 Route::middleware(['auth:api', 'role:admin'])->group(function () {
-    Route::apiResource('/authors', AuthorController::class)->only(['store', 'update', 'destroy']);
-    Route::apiResource('/genres', GenreController::class)->only(['store', 'update', 'destroy']);
+
 });
 
-
+Route::apiResource('/authors', AuthorController::class)->only(['store', 'update', 'destroy']);
+Route::apiResource('/genres', GenreController::class)->only(['store', 'update', 'destroy']);
 // =============================================================
 // ✅ Routing Transaksi sesuai instruksi terbaru
 // =============================================================
